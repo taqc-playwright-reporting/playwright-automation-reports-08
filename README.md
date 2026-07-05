@@ -92,8 +92,13 @@ npx playwright show-trace test-results/<describe-name>-<test-name>-chromium/trac
 ### Мої відповіді — Завдання 1
 
 **Вибір репортерів (3–4 речення):**
+list ->  для локального рану, щоб прогнати 1 чи більше тестів і побачити результат. 
 
-> _Вписати тут..._
+html -> більше підходить для рану якогось сьюта -> можна пабачити всі тести з наприклад login page 
+
+junit для інтгераціхї з CI/CD 
+
+![Failed tests](./screenshots/Failed%20Tests%20.png)
 
 **Аналіз впалого тесту:**
 
@@ -101,6 +106,10 @@ npx playwright show-trace test-results/<describe-name>-<test-name>-chromium/trac
 - **Як** впало:
 - **Чому** (root cause):
 
+Тест3  <should display correct logo> 
+- **Що** Expect "toBeVisible" getByAltText(/greencity-logo/i).first()
+- **Як** не знайшло елемент впало по тайм ауту  Timeout: 5000ms Error: element(s) not found
+- **Чому** локатор не правильний   
 ---
 
 ## Завдання 2 — Перевірити свій аналіз через AI-агента *(опційно)*
@@ -140,15 +149,22 @@ Limit the answer to the three parts above and nothing else.
 
 **Відповідь агента:**
 
-> _Вставити текст або посилання на скриншот..._
+WHAT failed — expect(page.getByAltText(/greencity-logo/i).first()).toBeVisible() failed because the locator did not find a matching element.
+
+HOW it failed — The test opened the home page and then attempted to locate the logo by alt text using /greencity-logo/i; Playwright waited for visibility until timeout, but no element matched that alt-text pattern.
+
+WHY it failed — The locator pattern does not match the actual alt attribute value in the DOM ("Image green city logo"), so the target element is not found.
 
 **Порівняння з власним аналізом (3–5 речень):**
 
-> _Вписати тут..._
+Порівняння показує, що ваш і агентський аналіз збігаються по суті: в обох випадках причина падіння — некоректний локатор для лого.
+У вашому варіанті це сформульовано коротко (“локатор не правильний”), а агент дав більш точну деталізацію — який саме alt у DOM ("Image green city logo") і чому regex /greencity-logo/i не матчиться.
+Розбіжностей у висновку немає, відрізняється лише рівень конкретики.
+Тобто агент не змінив root cause, а лише зробив пояснення більш доказовим
 
 **Оцінка дотримання обмежень:**
 
-> _Вписати тут..._
+Так, у більшості випадків виправлення збіглися з початковими гіпотезами: основні падіння були через неточні локатори або неактуальні очікувані значення. Додатково уточнився сценарій для пошуку, де поле з’являється після кліку по іконці.
 
 ---
 
@@ -166,7 +182,15 @@ Limit the answer to the three parts above and nothing else.
 
 **Що було не так і як виправлено:**
 
-> _Вписати diff або опис по кожному тесту..._
+- Header / test 3 -> Fixed logo locator to `getByAltText(/image green city logo/i).first()`.
+- Header / test 7 -> Fixed login locator to `getByAltText(/sing in button/i)`.
+- Header / test 10 -> Added click on search icon and assertion for `textbox` with name `Search`.
+- Main Content / test 1 -> Updated heading text to `/A new way to cultivate useful habits/i`.
+- Main Content / test 4 -> Fixed email assertion to match entered value `test123@example.com`.
+- Footer / test 1 -> Updated expected footer links list (added `Places`, total 6 links).
+- Footer / test 2 -> Fixed LinkedIn locator typo (`/LinkedIn/i` instead of `/leenkedin/i`).
+
+![All tests passed](./screenshots/All%20Tests%20are%20Passed%20.png)
 
 **Чи збіглось з початковою гіпотезою:**
 

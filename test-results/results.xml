@@ -1,0 +1,36 @@
+<testsuites id="" name="" tests="16" failures="0" skipped="0" errors="0" time="16.113943000000003">
+<testsuite name="home-page.spec.ts" timestamp="2026-07-05T14:50:11.201Z" hostname="chromium" tests="16" failures="0" skipped="0" time="120.725" errors="0">
+<testcase name="GreenCityHome Page Guest Role › Header › 1. should display the home page" classname="home-page.spec.ts" time="12.007">
+</testcase>
+<testcase name="GreenCityHome Page Guest Role › Header › 2. should display correct url" classname="home-page.spec.ts" time="8.747">
+</testcase>
+<testcase name="GreenCityHome Page Guest Role › Header › 3. should display correct logo" classname="home-page.spec.ts" time="7.466">
+</testcase>
+<testcase name="GreenCityHome Page Guest Role › Header › 4. should display navigation menu" classname="home-page.spec.ts" time="7.719">
+</testcase>
+<testcase name="GreenCityHome Page Guest Role › Header › 5. should display search button" classname="home-page.spec.ts" time="10.846">
+</testcase>
+<testcase name="GreenCityHome Page Guest Role › Header › 6. should display language switcher" classname="home-page.spec.ts" time="6.672">
+</testcase>
+<testcase name="GreenCityHome Page Guest Role › Header › 7. should display login button" classname="home-page.spec.ts" time="7.364">
+</testcase>
+<testcase name="GreenCityHome Page Guest Role › Header › 8. should display register button" classname="home-page.spec.ts" time="8.407">
+</testcase>
+<testcase name="GreenCityHome Page Guest Role › Header › 9. should display second nav menu" classname="home-page.spec.ts" time="11.249">
+</testcase>
+<testcase name="GreenCityHome Page Guest Role › Header › 10. should home page has search input" classname="home-page.spec.ts" time="8.337">
+</testcase>
+<testcase name="GreenCityHome Page Guest Role › Main Content Section › 1. should display home page text" classname="home-page.spec.ts" time="5.654">
+</testcase>
+<testcase name="GreenCityHome Page Guest Role › Main Content Section › 2. Hero CTA button &quot;Start forming a habit!&quot; is visible" classname="home-page.spec.ts" time="4.469">
+</testcase>
+<testcase name="GreenCityHome Page Guest Role › Main Content Section › 3. Eco bags habit tracking card is visible" classname="home-page.spec.ts" time="6.199">
+</testcase>
+<testcase name="GreenCityHome Page Guest Role › Main Content Section › 4. Newsletter subscription form accepts email input and Subscribe button is clickable" classname="home-page.spec.ts" time="6.778">
+</testcase>
+<testcase name="GreenCityHome Page Guest Role › Footer Section › 1. Footer navigation links are visible" classname="home-page.spec.ts" time="4.111">
+</testcase>
+<testcase name="GreenCityHome Page Guest Role › Footer Section › 2. Footer &quot;Follow us&quot; social links are visible" classname="home-page.spec.ts" time="4.7">
+</testcase>
+</testsuite>
+</testsuites>
